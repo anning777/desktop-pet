@@ -1,0 +1,7 @@
+node_modules/
+out/
+dist/
+*.log
+release/
+content/.voices-work/
+art/refs/

@@ -1,0 +1,93 @@
+{
+  "name": "desktop-pet",
+  "productName": "桌宠",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Turn yourself into a little desktop character and give it as a gift: a Windows desktop pet built with Electron and TypeScript",
+  "main": "out/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "dist": "node scripts/build.mjs && electron-builder --win nsis",
+    "recorder": "node scripts/build.mjs && electron . --recorder",
+    "voices": "node tools/normalize-voices.js"
+  },
+  "dependencies": {
+    "koffi": "2.16.4",
+    "lunar-typescript": "1.8.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "electron": "45.3.3",
+    "electron-builder": "26.18.1",
+    "esbuild": "0.28.2",
+    "ffmpeg-static": "^5.3.0",
+    "sharp": "^0.34.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "koffi@2.16.4": true,
+    "electron-winstaller@5.4.0": true,
+    "sharp@0.34.5": true,
+    "ffmpeg-static@5.3.0": true
+  },
+  "build": {
+    "appId": "example.desktop-pet",
+    "productName": "桌宠",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**",
+      "content/**",
+      "art/sprites/**",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/koffi/build/koffi/!(win32_x64)/**",
+      "!node_modules/koffi/{src,doc,vendor}/**"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "content/voices/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "executableName": "desktop-pet"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "artifactName": "桌宠-安装包.${ext}",
+      "shortcutName": "桌宠",
+      "uninstallDisplayName": "桌宠",
+      "include": "build/installer.nsh"
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ]
+  }
+}

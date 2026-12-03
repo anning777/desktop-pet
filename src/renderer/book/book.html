@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <link rel="stylesheet" href="book.css" />
+    <title>纸条本</title>
+  </head>
+  <body>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="letter">信</button>
+      <button role="tab" data-tab="notes">纸条</button>
+      <button role="tab" data-tab="settings">设置</button>
+    </nav>
+
+    <main>
+      <section id="letter" class="panel" hidden>
+        <article class="paper">
+          <h1 id="letter-title"></h1>
+          <div id="letter-body" class="letter-body"></div>
+          <button id="letter-voice" class="voice" hidden>▶ 听我念</button>
+        </article>
+        <div id="autostart-ask" class="ask" hidden>
+          <p>以后每次开机，都让我在这儿陪你？</p>
+          <div class="ask-actions">
+            <button id="autostart-yes" class="primary">好呀</button>
+            <button id="autostart-no">先不用</button>
+          </div>
+          <p class="hint">之后也可以在"设置"里改。</p>
+        </div>
+      </section>
+
+      <section id="notes" class="panel" hidden>
+        <p id="notes-summary" class="summary"></p>
+        <ul id="notes-list" class="notes"></ul>
+      </section>
+
+      <section id="settings" class="panel" hidden>
+        <form id="settings-form" class="settings">
+          <div class="row">
+            <span><span data-pet>小人</span>的大小</span>
+            <div class="seg" id="size">
+              <button type="button" data-v="small">小</button>
+              <button type="button" data-v="medium">中</button>
+              <button type="button" data-v="large">大</button>
+            </div>
+          </div>
+          <label class="row"><span><span data-pet>小人</span>说话出声</span><input type="checkbox" id="voice" /></label>
+          <label class="row"><span>音量</span><input type="range" id="volume" min="0" max="1" step="0.05" /></label>
+          <div class="row">
+            <label><input type="checkbox" id="drink-on" /> 提醒喝水</label>
+            <select id="drink-int"></select>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="stand-on" /> 提醒起来活动</label>
+            <select id="stand-int"></select>
+          </div>
+          <div class="row">
+            <span>只在这段时间提醒</span>
+            <span class="range"><input type="time" id="hours-start" /> 到 <input type="time" id="hours-end" /></span>
+          </div>
+          <label class="row"><span>重力（关掉后拎到哪儿就待在哪儿）</span><input type="checkbox" id="gravity" /></label>
+          <label class="row"><span>全屏看视频、打游戏时躲起来</span><input type="checkbox" id="hide-fs" /></label>
+          <label class="row"><span>开机自动出现</span><input type="checkbox" id="autostart" /></label>
+        </form>
+      </section>
+    </main>
+    <script src="book.js"></script>
+  </body>
+</html>

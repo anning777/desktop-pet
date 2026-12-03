@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "petName": "小人",
+  "recipientName": "你",
+  "letter": {
+    "title": "写在开头的一封信",
+    "body": "你好：\n\n这是一封示例信。第一次打开桌宠时，小人会从屏幕顶上掉下来，挥挥手，然后弹出这封信。\n\n把这里换成你想对收礼人说的话。之后每天会解锁一张新纸条，双击小人就能看到。\n\n——小人"
+  },
+  "lines": {
+    "firstRun": [
+      { "text": "哎哟摔疼了——从今天起我就住在你电脑里啦", "pose": "wave" },
+      { "text": "你好呀，以后请多关照", "pose": "happy" }
+    ],
+    "greetMorning": [
+      { "text": "早上好，今天也要元气满满" },
+      { "text": "早啊，吃早饭了没？" }
+    ],
+    "greetNoon": [
+      { "text": "中午了，快去吃饭！" },
+      { "text": "午饭时间到，别光顾着忙" }
+    ],
+    "greetAfternoon": [
+      { "text": "下午好，困了就伸个懒腰", "pose": "stretch" },
+      { "text": "下午茶时间，来点甜的？" }
+    ],
+    "greetEvening": [
+      { "text": "晚上好，今天辛苦啦", "pose": "love" },
+      { "text": "天黑了，忙完就早点休息" }
+    ],
+    "greetLateNight": [
+      { "text": "这么晚还开电脑？弄完赶紧睡" },
+      { "text": "夜深了，我陪你一会儿" }
+    ],
+    "click": [
+      { "text": "嗯？叫我干嘛" },
+      { "text": "在呢在呢" },
+      { "text": "戳我一下，开心一下", "pose": "happy" },
+      { "text": "哇，吓我一跳", "pose": "surprised" }
+    ],
+    "pokeTooMuch": [
+      { "text": "别戳啦！" },
+      { "text": "再戳我要生气了", "pose": "pout" }
+    ],
+    "dragged": [
+      { "text": "哇放我下来！我恐高！" },
+      { "text": "要带我去哪儿？" }
+    ],
+    "dropped": [
+      { "text": "哎哟，我的老腰" },
+      { "text": "落地成功！", "pose": "cheer" }
+    ],
+    "wakeUp": [
+      { "text": "你回来啦？我刚眯了一会儿" },
+      { "text": "欢迎回来", "pose": "wave" }
+    ],
+    "idleChatter": [
+      { "text": "今天天气怎么样？" },
+      { "text": "我很强壮的", "pose": "flex" },
+      { "text": "比个心", "pose": "love" }
+    ],
+    "drinkWater": [
+      { "text": "该喝水啦，喝一大口", "pose": "drink" },
+      { "text": "补水时间到" }
+    ],
+    "standUp": [
+      { "text": "坐好久了，起来活动活动", "pose": "stretch" },
+      { "text": "站起来走两步吧" }
+    ],
+    "goToSleep": [
+      { "text": "很晚了，快去睡觉，明天见", "pose": "sleep" },
+      { "text": "熬夜不好，晚安" }
+    ],
+    "newNote": [
+      { "text": "今天有新纸条哦，双击我看看", "pose": "note" },
+      { "text": "新纸条到了，快来拆" }
+    ]
+  },
+  "notes": [
+    { "id": "d01", "title": "第一张", "text": "欢迎入住！以后每天这里都会多一张纸条，一天一张，慢慢拆。", "unlock": { "type": "day", "day": 1 } },
+    { "id": "d02", "title": "第二张", "text": "示例纸条：可以写一件你们之间的小事。", "unlock": { "type": "day", "day": 2 } },
+    { "id": "d03", "title": "第三张", "text": "示例纸条：可以写一句平时不好意思说出口的话。", "unlock": { "type": "day", "day": 3 } },
+    { "id": "newyear", "title": "新年纸条", "text": "示例纸条：按日期解锁，到这一天才能看到。", "unlock": { "type": "date", "date": "2027-01-01" } }
+  ],
+  "dates": [
+    {
+      "id": "birthday",
+      "name": "生日",
+      "calendar": "solar",
+      "month": 1,
+      "day": 1,
+      "lines": [{ "text": "生日快乐！今天你最大", "pose": "cheer" }]
+    },
+    {
+      "id": "anniversary",
+      "name": "纪念日",
+      "calendar": "solar",
+      "month": 1,
+      "day": 2,
+      "sinceYear": 2020,
+      "lines": [{ "text": "今天是第 {n} 个纪念日", "pose": "love" }]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "together",
+      "name": "在一起的日子",
+      "since": "2020-01-02",
+      "days": [100, 520, 1000, 1314, 2000, 3000],
+      "lines": [{ "text": "今天是我们在一起的第 {n} 天！", "pose": "love" }]
+    }
+  ],
+  "festivals": {
+    "newYear": { "enabled": true, "lines": [{ "text": "新年快乐！", "pose": "cheer" }] },
+    "valentine": { "enabled": true, "lines": [{ "text": "情人节快乐！", "pose": "love" }] },
+    "day520": { "enabled": true, "lines": [{ "text": "520 快乐！", "pose": "love" }] },
+    "springFestivalEve": { "enabled": true, "lines": [{ "text": "除夕快乐，年夜饭多吃点" }] },
+    "springFestival": { "enabled": true, "lines": [{ "text": "过年好！", "pose": "cheer" }] },
+    "lantern": { "enabled": true, "lines": [{ "text": "元宵节快乐！吃汤圆了吗？" }] },
+    "qixi": { "enabled": true, "lines": [{ "text": "七夕快乐！", "pose": "love" }] },
+    "midAutumn": { "enabled": true, "lines": [{ "text": "中秋快乐！月亮很圆" }] },
+    "christmasEve": { "enabled": true, "lines": [{ "text": "平安夜，平平安安" }] },
+    "christmas": { "enabled": true, "lines": [{ "text": "圣诞快乐！", "pose": "cheer" }] }
+  }
+}

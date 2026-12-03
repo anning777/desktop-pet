@@ -1,0 +1,280 @@
+:root {
+  --sprite-h: 160px;
+  --space: 0px;
+  --arrow-x: 50%;
+  --ink: #3b2f2a;
+  --paper: #fffaf3;
+  --line: #e9d9c6;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space);
+  height: var(--sprite-h);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+#body {
+  height: var(--sprite-h);
+  transform-origin: 50% 100%;
+}
+#sprite {
+  height: 100%;
+  display: block;
+  transform-origin: 50% 100%;
+}
+#sprite {
+  transition: transform 0.18s ease-in-out;
+}
+#sprite.left {
+  transform: scaleX(-1);
+}
+#body.breathe {
+  animation: breathe 2.6s ease-in-out infinite;
+}
+#body.breathe-slow {
+  animation: breathe 4.2s ease-in-out infinite;
+}
+#body.bob {
+  animation: bob 0.5s ease-in-out infinite;
+}
+#body.drag {
+  animation: dangle 1.4s ease-in-out infinite;
+  transform-origin: 50% 6%;
+}
+#body {
+  transition: rotate 0.08s linear;
+}
+#body.fx-pop {
+  animation: pop-in 0.24s ease-out;
+}
+@keyframes pop-in {
+  0% {
+    transform: scale(0.94, 1.05);
+  }
+  60% {
+    transform: scale(1.03, 0.98);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.dust {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: rgba(225, 215, 200, 0.9);
+  animation: puff 0.7s ease-out forwards;
+}
+@keyframes puff {
+  from {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.6);
+  }
+}
+#body.fx-bounce {
+  animation: bounce 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#body.fx-squash {
+  animation: squash 0.35s ease-out;
+}
+#body.fx-step {
+  animation: step 0.24s ease-out;
+}
+@keyframes step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-2.5%);
+  }
+}
+#body.fx-shake {
+  animation: shake 0.45s ease-in-out 2;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.025);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3%);
+  }
+}
+@keyframes dangle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes bounce {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-18%) scale(0.95, 1.06);
+  }
+  60% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@keyframes squash {
+  0% {
+    transform: scale(1.18, 0.78);
+  }
+  60% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4%);
+  }
+  75% {
+    transform: translateX(4%);
+  }
+}
+
+#fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.z {
+  position: absolute;
+  font-weight: 700;
+  color: #7a8fb8;
+  animation: zfloat 2.4s ease-out forwards;
+}
+@keyframes zfloat {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(24px, -60px) scale(1.2);
+  }
+}
+.confetti {
+  position: fixed;
+  top: -12px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  animation: drop linear forwards;
+}
+@keyframes drop {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(var(--rot));
+  }
+}
+.heart {
+  position: absolute;
+  color: #ff6f91;
+  animation: rise 1.8s ease-out forwards;
+}
+@keyframes rise {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), -90px) scale(1.2);
+  }
+}
+
+#bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space) + var(--sprite-h) + 6px);
+  transform: translateX(-50%);
+  max-width: 240px;
+  width: max-content;
+  box-sizing: border-box;
+  padding: 9px 13px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 3px 10px rgba(80, 50, 20, 0.12);
+  animation: pop 0.22s ease-out;
+  cursor: pointer;
+}
+#bubble.below {
+  bottom: auto;
+  top: calc(100% - var(--space) + 6px);
+}
+#bubble.below::after {
+  bottom: auto;
+  top: -9px;
+  border-top-color: transparent;
+  border-bottom: 8px solid var(--line);
+}
+#bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--arrow-x);
+  bottom: -9px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top-color: var(--line);
+  border-bottom: 0;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}

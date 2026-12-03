@@ -1,0 +1,3 @@
+#!/bin/sh
+# 提交前跑类型检查和测试
+npm run --silent check

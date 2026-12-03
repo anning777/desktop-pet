@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <link rel="stylesheet" href="recorder.css" />
+    <title>录音台</title>
+  </head>
+  <body>
+    <header>
+      <h1>录音台</h1>
+      <p id="progress"></p>
+      <p class="tip">点"录"开始，说完点"停"。不满意就再录一次，会直接覆盖。录好的会自动放进桌宠里。</p>
+      <label class="filter"><input type="checkbox" id="only-todo" /> 只看还没录的</label>
+    </header>
+    <main id="list"></main>
+    <script src="recorder.js"></script>
+  </body>
+</html>
